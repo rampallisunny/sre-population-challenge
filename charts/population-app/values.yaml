@@ -1,0 +1,19 @@
+replicaCount: 1
+
+image:
+  repository: docker.io/library/population-app
+  tag: latest
+  pullPolicy: Never # Crucial: tells Minikube to use the image we built locally instead of trying to download it
+
+service:
+  type: ClusterIP
+  port: 8000
+
+elasticsearch:
+  host: "elasticsearch-master:9200"
+  scheme: "http"
+  maxRetries: 15
+  retryDelay: 5
+
+logging:
+  level: "INFO"
